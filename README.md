@@ -6,8 +6,9 @@ suddenly generalising ("grokking", Power et al., 2022). This repo:
 
 1. maps when that happens across weight decay and training-set size;
 2. reverse-engineers what the trained network computes;
-3. shows that the general algorithm is forming during the "flat" phase,
-   thousands of steps before test accuracy moves.
+3. shows that the general algorithm is already doing most of the work on
+   the training data while test accuracy is still at 8–21%, 1,100–3,000
+   steps before it reaches 50%.
 
 The mechanism and the measures follow Nanda et al. (2023), "Progress
 measures for grokking via mechanistic interpretability". Everything is
@@ -84,9 +85,9 @@ use only 4 of the 56 possible frequencies.
 | Embedding energy in those 4 frequencies | 97.2% | 89.9% | 95.7% |
 | MLP neurons (of 512) with ≥ 80% of variance from one key frequency | 511 | 496 | 472 |
 | Logit variance explained by the key-frequency terms | 65.3% | 80.1% | 61.5% |
-| Test accuracy, embedding with **only** the key frequencies | 99.98% | 99.70% | 100% |
-| Test accuracy, key frequencies **removed** from the embedding | 0.99% | 1.28% | 1.10% |
-| Test accuracy, 4 random other frequencies removed (min of 10 draws) | 100% | 99.87% | 100% |
+| Accuracy on all 12,769 pairs, embedding with **only** the key frequencies | 99.98% | 99.70% | 100% |
+| Accuracy on all pairs, key frequencies **removed** from the embedding | 0.99% | 1.28% | 1.10% |
+| Accuracy on all pairs, 4 random other frequencies removed (min of 10 draws) | 100% | 99.87% | 100% |
 | Test accuracy, logits with the key-frequency terms subtracted | 0.0% | 0.0% | 0.1% |
 
 **This is the trig-identity algorithm.**
@@ -105,7 +106,7 @@ The key-frequency share of logit variance (61–80%) is lower than the
 embedding and neuron numbers. The rest of the logits do not predict
 anything on their own: with the key terms removed, accuracy is 0–0.1%.
 
-## Generalisation starts before test accuracy shows it
+## The circuit forms before test accuracy catches up
 
 The same analysis, run on checkpoints every 250 steps. The **restricted
 loss** keeps only the key-frequency part of the logits. The **excluded
@@ -126,13 +127,13 @@ In every seed the order is the same:
 - **Memorise** (step 200).
 - **The weights grow, then shrink** under weight decay: the norm peaks at
   ~59 at step 1,000 and ends at 35–37.
-- **The general circuit builds up while test accuracy is still near
-  chance.**
+- **The general circuit takes over while test accuracy is still low.**
   - The restricted loss falls below 0.1, so the Fourier circuit alone
-    fits the training data, 2,100–2,350 steps before test accuracy
-    reaches 99%.
-  - The excluded loss rises above 1, so the memorising solution no longer
-    fits without it, 2,300–4,100 steps before.
+    fits the training data. This happens 1,100–1,250 steps before test
+    accuracy reaches 50%, when it is 10–21%.
+  - The excluded loss rises above 1, so the fit no longer works without
+    the circuit. This happens 1,200–3,000 steps before test accuracy
+    reaches 50%, when it is 8–17%.
 - **Test accuracy jumps last.** Grokking is not a sudden change in what
   the network learns. It is the visible end of a gradual one: the general
   solution grows under the memorised one until weight decay removes the
