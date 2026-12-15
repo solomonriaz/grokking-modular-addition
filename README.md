@@ -1,5 +1,7 @@
 # grokking-modular-addition
 
+[![tests](https://github.com/solomonriaz/grokking-modular-addition/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/grokking-modular-addition/actions/workflows/tests.yml)
+
 A one-layer transformer learning (a + b) mod 113 memorises its training set
 in 200 steps, then sits at chance on unseen pairs for thousands more before
 suddenly generalising ("grokking", Power et al., 2022). This repo:
