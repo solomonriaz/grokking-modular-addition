@@ -16,6 +16,11 @@ The mechanism and the measures follow Nanda et al. (2023), "Progress
 measures for grokking via mechanistic interpretability". Everything is
 re-implemented and checked across 3 seeds.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="It sits near chance for thousands of steps, then it gets the rule. Line chart: Accuracy on number pairs the model never trained on (weight decay 1, seed 0)">
+</picture>
+
 ## Setup
 
 - **Task:** all 12,769 pairs (a, b) with a, b < 113. The answer is
